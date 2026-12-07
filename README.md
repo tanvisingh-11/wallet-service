@@ -6,8 +6,8 @@ A wallet backend (setup, credit/debit, transaction history, wallet details) with
 
 | | |
 |---|---|
-| **Live app (UI)** | `https://<your-app>.onrender.com/` |
-| **API base URL** | `https://<your-app>.onrender.com` |
+| **Live app (UI)** | [https://highlevel-wallet-service-d21c.onrender.com/](https://highlevel-wallet-service-d21c.onrender.com/) |
+| **API base URL** | `https://highlevel-wallet-service-d21c.onrender.com` |
 | **Demo video** | `<loom link>` |
 
 > The hosted service runs on a free tier and sleeps after inactivity, so the first request can take up to about 50 s while it wakes up.
@@ -31,7 +31,7 @@ A wallet backend (setup, credit/debit, transaction history, wallet details) with
 
 The URLs, request fields and response fields follow the challenge spec exactly. All ids are system-generated (MongoDB ObjectIds as 24-char hex strings). `date` is a JS `Date`, which serialises to ISO-8601 in JSON. Amounts and balances accept up to **4 decimal places**.
 
-In the examples below `BASE=https://<your-app>.onrender.com` (or `http://localhost:3000` locally).
+In the examples below `BASE=https://highlevel-wallet-service-d21c.onrender.com` (or `http://localhost:3000` locally).
 
 **Optional on both POST endpoints: `Idempotency-Key` header.** Send a unique value (a UUID) per logical action. If the same request is sent again with the same key (retry after a timeout, double click), the original response is returned with `Idempotent-Replayed: true` and nothing is applied twice. Reusing a key with a different body returns `409`. The UI always sends one. See [§7](#7-production-readiness-idempotency-retries-and-failure-handling).
 
@@ -424,7 +424,7 @@ npm run test:unit   # unit tests only, no DB needed
 
 ```bash
 npm run smoke                                          # http://localhost:3000
-node scripts/smoke-test.js https://<your-app>.onrender.com
+node scripts/smoke-test.js https://highlevel-wallet-service-d21c.onrender.com
 ```
 
 It checks every endpoint and error case end to end, including 4-decimal precision, idempotent retries, 10 simultaneous duplicate requests, 15 simultaneous debits that must not overdraw, pagination, sorting, CSV export, headers and both UI pages. It only modifies wallets it creates.

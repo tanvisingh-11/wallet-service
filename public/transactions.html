@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wallet transactions</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Wallet</a>
+      <nav class="nav">
+        <a href="/">Wallet</a>
+        <a href="/transactions.html" aria-current="page">Transactions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="no-wallet" class="card" hidden>
+      <h2>No wallet configured</h2>
+      <p class="sub">Create a wallet first, then come back to see its transactions.</p>
+      <a class="btn" href="/">Set up a wallet</a>
+    </section>
+
+    <section id="txn-view" hidden>
+      <div class="row" style="margin-bottom: 16px">
+        <div>
+          <h1>Transactions</h1>
+          <p class="sub" style="margin: 0"><span id="wallet-name"></span> · Balance <strong id="wallet-balance"></strong></p>
+        </div>
+        <a class="btn secondary" href="/">← Back to wallet</a>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <label for="page-size" class="meta">Rows per page</label>
+          <select id="page-size">
+            <option>10</option>
+            <option>25</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+          <span class="spacer"></span>
+          <a id="export" class="btn secondary" href="#" download>Export CSV</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-date" aria-sort="descending"><button type="button" data-sort="date">Date <span class="arrow">↓</span></button></th>
+                <th>Type</th>
+                <th>Description</th>
+                <th id="th-amount" class="num" aria-sort="none"><button type="button" data-sort="amount">Amount <span class="arrow"></span></button></th>
+                <th class="num">Balance after</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <span id="range" aria-live="polite"></span>
+          <div class="controls">
+            <button id="prev" class="btn secondary" type="button">Previous</button>
+            <span id="page-of"></span>
+            <button id="next" class="btn secondary" type="button">Next</button>
+          </div>
+        </div>
+        <div id="msg" class="msg error" role="alert"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/transactions.js"></script>
+</body>
+</html>

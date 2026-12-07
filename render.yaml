@@ -1,0 +1,18 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Set MONGODB_URI (MongoDB Atlas connection string) in the Render dashboard.
+services:
+  - type: web
+    name: highlevel-wallet-service
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    # npm ci needs package-lock.json committed (run `npm install` once locally and commit it).
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: NODE_ENV
+        value: production

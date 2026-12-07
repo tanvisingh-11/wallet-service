@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wallet</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Wallet</a>
+      <nav class="nav">
+        <a href="/" aria-current="page">Wallet</a>
+        <a href="/transactions.html">Transactions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p id="loading" class="sub">Loading…</p>
+
+    <!-- State A: no wallet configured -->
+    <section id="setup-view" hidden>
+      <h1>Create your wallet</h1>
+      <p class="sub">Set up a wallet to start crediting and debiting money.</p>
+      <form id="setup-form" class="card" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" maxlength="100" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="initial-balance">Initial balance <span class="hint">(optional)</span></label>
+          <input id="initial-balance" name="balance" type="text" inputmode="decimal" placeholder="0.00" />
+          <span class="hint">Up to 4 decimal places, e.g. 20.5612</span>
+        </div>
+        <button id="setup-submit" class="btn" type="submit">Create wallet</button>
+        <div id="setup-msg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- State B: wallet exists -->
+    <section id="wallet-view" hidden>
+      <div class="row" style="margin-bottom: 16px">
+        <div>
+          <h1 id="wallet-name"></h1>
+          <p class="sub" style="margin: 0">Your wallet</p>
+        </div>
+        <a class="btn secondary" href="/transactions.html">View transactions →</a>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="balance-label">Current balance</div>
+          <div id="wallet-balance" class="balance" aria-live="polite"></div>
+          <div class="meta">Created <span id="wallet-date"></span></div>
+          <div class="meta" style="margin-top: 4px">Wallet ID <code id="wallet-id"></code></div>
+          <button id="forget" class="btn link" type="button" style="margin-top: 14px">
+            Use a different wallet
+          </button>
+        </div>
+
+        <form id="txn-form" class="card" novalidate>
+          <h2>New transaction</h2>
+          <div class="field">
+            <span id="type-label" style="font-size: 13px; font-weight: 600">Type</span>
+            <div class="toggle" role="radiogroup" aria-labelledby="type-label">
+              <input type="radio" name="type" id="type-credit" value="CREDIT" checked />
+              <label class="credit" for="type-credit">Credit</label>
+              <input type="radio" name="type" id="type-debit" value="DEBIT" />
+              <label class="debit" for="type-debit">Debit</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input id="amount" type="text" inputmode="decimal" placeholder="0.00" required />
+          </div>
+          <div class="field">
+            <label for="description">Description <span class="hint">(optional)</span></label>
+            <input id="description" type="text" maxlength="255" placeholder="e.g. Recharge" />
+          </div>
+          <button id="txn-submit" class="btn" type="submit">Submit</button>
+          <div id="txn-msg" class="msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
